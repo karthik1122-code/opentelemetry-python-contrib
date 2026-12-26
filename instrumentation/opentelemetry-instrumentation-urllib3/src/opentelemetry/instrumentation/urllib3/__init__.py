@@ -679,7 +679,7 @@ def _record_metrics(
     response_size_histogram_new: Histogram,
     duration_s: float,
     request_size: int | None,
-    response_size: int,
+    response_size: int | None,
     sem_conv_opt_in_mode: _StabilityMode = _StabilityMode.DEFAULT,
 ):
     attrs_old, attrs_new = _filter_attributes_semconv(metric_attributes, sem_conv_opt_in_mode)
@@ -704,11 +704,12 @@ def _record_metrics(
         if request_size_histogram_new:
             request_size_histogram_new.record(request_size, attributes=attrs_new)
 
-    if response_size_histogram_old:
-        response_size_histogram_old.record(response_size, attributes=attrs_old)
+    if response_size is not None:
+        if response_size_histogram_old:
+            response_size_histogram_old.record(response_size, attributes=attrs_old)
 
-    if response_size_histogram_new:
-        response_size_histogram_new.record(response_size, attributes=attrs_new)
+        if response_size_histogram_new:
+            response_size_histogram_new.record(response_size, attributes=attrs_new)
 
 
 def _uninstrument():
