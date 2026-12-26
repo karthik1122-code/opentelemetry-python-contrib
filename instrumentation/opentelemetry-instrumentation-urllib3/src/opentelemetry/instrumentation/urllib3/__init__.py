@@ -496,7 +496,7 @@ def _instrument(
                 response_hook(span, instance, response)
 
             request_size = _get_body_size(body)
-            response_size = int(response.headers.get("Content-Length", 0))
+            response_size = _get_content_length(response.headers)
 
             _set_metric_attributes(
                 metric_attributes,
@@ -568,6 +568,21 @@ def _get_body_size(body: object) -> int | None:
     if isinstance(body, io.BytesIO):
         return body.getbuffer().nbytes
     return None
+
+
+def _get_content_length(headers: typing.Mapping[str, str] | None) -> int:
+    if not headers:
+        return 0
+    raw = headers.get("Content-Length")
+    if not raw:
+        return 0
+    parts = [part.strip() for part in str(raw).split(",")]
+    if len(set(parts)) == 1:
+        try:
+            return int(parts[0])
+        except ValueError:
+            return 0
+    return 0
 
 
 def _should_append_port(scheme: str, port: int | None) -> bool:
