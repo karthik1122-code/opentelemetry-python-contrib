@@ -125,12 +125,11 @@ class TestHooks(TestBase):
             self.assertIs(span.kind, trace.SpanKind.CLIENT)
         finally:
             instrumentor.uninstrument()
+
     def test_custom_tracer_provider(self):
         custom_exporter = InMemorySpanExporter()
         custom_provider = TracerProvider()
-        custom_provider.add_span_processor(
-            SimpleSpanProcessor(custom_exporter)
-        )
+        custom_provider.add_span_processor(SimpleSpanProcessor(custom_exporter))
 
         instrumentor = GrpcInstrumentorClient()
 
