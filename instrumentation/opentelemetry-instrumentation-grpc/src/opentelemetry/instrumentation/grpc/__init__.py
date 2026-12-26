@@ -417,7 +417,6 @@ class GrpcInstrumentorClient(BaseInstrumentor):
         self._response_hook = None
         self._tracer_provider = None
 
-
     # Figures out which channel type we need to wrap
     def _which_channel(self, kwargs):
         # handle legacy argument

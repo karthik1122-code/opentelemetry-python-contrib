@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- changelog start -->
 
+## Unreleased
+
+### Fixed
+
+- `opentelemetry-instrumentation-grpc`: Fix `GrpcInstrumentorClient` ignoring `tracer_provider` argument
+  ([#5488](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5488))
+
 ## Version 1.46.2/0.67b2 (2026-12-17)
 
 ### Fixed
