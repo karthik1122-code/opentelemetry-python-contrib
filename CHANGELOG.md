@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- changelog start -->
 
+## Unreleased
+
+### Fixed
+
+- `opentelemetry-instrumentation-urllib3`: Fix crash on repeated identical `Content-Length` headers
+  ([#5515](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5515))
+
 ## Version 1.46.2/0.67b2 (2026-12-17)
 
 ### Fixed
